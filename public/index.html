@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aura Fragrâncias</title>
+  <link rel="icon" type="image/png" href="img/favicon1.png.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <button id="abrir-carrinho" class="btn-carrinho">🛒 Carrinho (<span id="contador">0</span>)</button>
+
+  <header class="hero">
+    <p class="hero-sobre">Fragrâncias masculinas e femininas</p>
+    <h1>AURA</h1>
+    <div class="ornamento"><span></span><i>◆</i><span></span></div>
+    <p class="hero-frase">Escolha o perfume que revela a sua aura</p>
+    <div class="hero-botoes">
+      <a href="#titulo-catalogo" class="botao botao-hero">Catálogo</a>
+      <a id="whatsapp-duvidas" class="botao botao-duvida" href="#" target="_blank" rel="noopener">Dúvida</a>
+    </div>
+  </header>
+
+  <main>
+    <h2 id="titulo-catalogo">Nosso catálogo</h2>
+    <section id="catalogo"></section>
+  </main>
+
+  <aside id="carrinho" class="carrinho">
+    <div class="topo-carrinho">
+      <h2>Seu carrinho</h2>
+      <button id="fechar-carrinho" class="fechar">✕</button>
+    </div>
+
+    <div id="lista-carrinho"></div>
+
+    <p class="total-linha">Total: <strong id="total">R$ 0,00</strong></p>
+
+    <h3>Forma de pagamento</h3>
+    <label class="opcao"><input type="radio" name="pagamento" value="Pix"> Pix</label>
+
+    <label class="opcao"><input type="radio" name="pagamento" id="radio-credito" value="Cartão de crédito"> Cartão de crédito</label>
+    <div id="parcelas-caixa" class="parcelas-caixa">
+      <label for="parcelas">Parcelamento (até 12x):</label>
+      <select id="parcelas"></select>
+    </div>
+
+    <label class="opcao"><input type="radio" name="pagamento" value="Cartão de débito"> Cartão de débito</label>
+
+    <p id="aviso" class="aviso"></p>
+    <button id="finalizar" class="botao botao-final">Finalizar pelo WhatsApp</button>
+    <p class="obs">Frete e pagamento são combinados pelo WhatsApp.</p>
+  </aside>
+
+  <div id="modal" class="modal">
+    <div class="modal-caixa">
+      <button id="fechar-modal" class="fechar-modal">✕</button>
+      <div id="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <script src="js/produtos.js"></script>
+  <script>
+    document.getElementById("whatsapp-duvidas").href =
+      "https://wa.me/" + WHATSAPP + "?text=" +
+      encodeURIComponent("Olá! Tenho uma dúvida sobre os perfumes da Aura.");
+  </script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/detalhes.js"></script>
+  <script src="js/parcelas.js"></script>
+
+</body>
+</html>
